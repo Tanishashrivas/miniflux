@@ -1,0 +1,48 @@
+name: Refresh Feeds
+permissions:
+  contents: read
+
+# The hosted website runs with DISABLE_SCHEDULER_SERVICE=1, because it only runs
+# while someone is visiting. This job fetches new articles instead.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-feeds
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh Feeds
+    if: github.repository_owner != 'miniflux'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+    - name: Check that the database is configured
+      id: config
+      run: |
+        if [ -n "$DATABASE_URL" ]; then
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::notice::The DATABASE_URL secret is not set, skipping."
+        fi
+    - name: Checkout
+      if: steps.config.outputs.ready == 'true'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Set up Go
+      if: steps.config.outputs.ready == 'true'
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: go.mod
+    - name: Refresh feeds
+      if: steps.config.outputs.ready == 'true'
+      env:
+        DATABASE_MAX_CONNS: '3'
+        WORKER_POOL_SIZE: '3'
+      run: go run . -refresh-feeds
