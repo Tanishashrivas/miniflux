@@ -12,6 +12,7 @@ func Themes() map[string]string {
 		"dark_sans_serif":   "Dark - Sans Serif",
 		"system_serif":      "System - Serif",
 		"system_sans_serif": "System - Sans Serif",
+		"pastel":            "Pastel",
 	}
 }
 
@@ -29,6 +30,8 @@ func ThemeColor(theme, colorScheme string) string {
 		}
 
 		return "#fff"
+	case "pastel":
+		return "#f7f6fb"
 	default:
 		return "#fff"
 	}
