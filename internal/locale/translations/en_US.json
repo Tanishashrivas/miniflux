@@ -51,6 +51,7 @@
     "entry.starred.toast.on": "Starred",
     "entry.starred.toggle.off": "Unstar",
     "entry.starred.toggle.on": "Star",
+    "entry.back.label": "Back",
     "entry.comments.label": "Comments",
     "entry.comments.title": "View Comments",
     "entry.estimated_reading_time": [

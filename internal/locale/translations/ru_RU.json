@@ -52,6 +52,7 @@
     "entry.starred.toast.on": "Добавлено в избранное",
     "entry.starred.toggle.off": "Удалить из Избранного",
     "entry.starred.toggle.on": "Добавить в Избранное",
+    "entry.back.label": "Назад",
     "entry.comments.label": "Комментарии",
     "entry.comments.title": "Показать комментарии",
     "entry.estimated_reading_time": [

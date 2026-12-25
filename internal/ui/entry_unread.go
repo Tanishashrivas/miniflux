@@ -87,6 +87,7 @@ func (h *handler) showUnreadEntryPage(w http.ResponseWriter, r *http.Request) {
 	view.Set("nextEntryRoute", nextEntryRoute)
 	view.Set("prevEntryRoute", prevEntryRoute)
 	view.Set("menu", "unread")
+	view.Set("listRoute", h.routePath("/unread"))
 	view.Set("user", user)
 	// Fetching the counters here avoids being off by one.
 	navMetadata, _ := h.store.GetNavMetadata(user.ID)

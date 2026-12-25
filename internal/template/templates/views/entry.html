@@ -44,6 +44,9 @@
 {{ define "page_header"}}
 <section class="entry" data-id="{{ .entry.ID }}" aria-labelledby="page-header-title">
     <header class="entry-header">
+        {{ if .listRoute }}
+        <a class="entry-back" href="{{ .listRoute }}{{ queryString (dict "q" .searchQuery "unread" .searchUnreadOnly) }}" data-back-link="true">{{ icon "back" }}<span class="icon-label">{{ t "entry.back.label" }}</span></a>
+        {{ end }}
         <h1 id="page-header-title" dir="auto" {{ with or .entry.Language .entry.Feed.Language }}lang="{{ . }}"{{ end }}>
             <a href="{{ .entry.URL | untrustedURL }}" {{ if $.user.OpenExternalLinksInNewTab }}target="_blank"{{ else }}rel="noopener"{{ end }}>{{ .entry.Title }}</a>
         </h1>

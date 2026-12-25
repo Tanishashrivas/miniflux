@@ -1308,6 +1308,38 @@ function initializeClickHandlers() {
     }, true);
 }
 
+/**
+ * Return to the list an entry was opened from, at the same page and scroll position.
+ *
+ * Lists remember themselves for the current tab. Without that, the back link is a
+ * regular link to the first page of the list.
+ */
+function initializeBackLink() {
+    const backLink = document.querySelector("a[data-back-link]");
+    if (!backLink) {
+        sessionStorage.setItem("lastList", JSON.stringify({
+            url: location.href,
+            key: window.navigation?.currentEntry?.key,
+        }));
+        return;
+    }
+
+    const lastList = JSON.parse(sessionStorage.getItem("lastList") || "null");
+    if (!lastList) return;
+
+    // Compare decoded paths: tag names can be escaped differently in each URL.
+    if (decodeURIComponent(new URL(lastList.url).pathname) !== decodeURIComponent(backLink.pathname)) return;
+
+    backLink.href = lastList.url;
+    backLink.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (!window.navigation?.entries().some((entry) => entry.key === lastList.key)) return;
+
+        event.preventDefault();
+        window.navigation.traverseTo(lastList.key);
+    });
+}
+
 // Initialize application handlers
 initializeMainMenuHandlers();
 initializeFormHandlers();
@@ -1316,6 +1348,7 @@ initializeWebAuthn();
 initializeKeyboardShortcuts();
 initializeTouchHandler();
 initializeClickHandlers();
+initializeBackLink();
 initializeServiceWorker();
 
 // Reload the page if it was restored from the back-forward cache and mark entries as read is enabled.

@@ -51,6 +51,7 @@
     "entry.starred.toast.on": "Favoriet toegevoegd",
     "entry.starred.toggle.off": "Favoriet verwijderen",
     "entry.starred.toggle.on": "Favoriet",
+    "entry.back.label": "Terug",
     "entry.comments.label": "Reacties",
     "entry.comments.title": "Bekijk reacties",
     "entry.estimated_reading_time": [

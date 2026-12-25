@@ -611,7 +611,39 @@ a:focus:not(:focus-visible) {
     opacity: 0.4;
 }
 
-/* Reading an article */
+/* Reading an article: a narrower column and a serif text face, for long reads */
+body:has(section.entry) {
+    --reading-font: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+
+body:has(section.entry) :is(main, section.entry) {
+    max-width: 720px;
+}
+
+.entry-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    margin: 0 0 18px -10px;
+    padding: 6px 12px 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border-radius: 999px;
+    transition: background-color 0.15s;
+}
+
+.entry-back:is(:hover, :focus) {
+    color: var(--accent-strong);
+    background: var(--pastel-lilac);
+}
+
+.entry-back .icon {
+    flex: none;
+    margin: 0;
+}
+
 .entry header {
     padding: 0 0 20px;
     border-bottom-style: solid;
@@ -645,6 +677,19 @@ a:focus:not(:focus-visible) {
     font-size: 0.88rem;
 }
 
+.entry-external-link a {
+    display: block;
+    overflow: hidden;
+    color: var(--ink-soft);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.entry-external-link a:hover {
+    text-decoration: underline;
+}
+
 .entry-tags a {
     text-decoration: none;
 }
@@ -665,22 +710,38 @@ a:focus:not(:focus-visible) {
 }
 
 .entry-content {
-    padding-top: 24px;
-    font-size: 1.09rem;
-    line-height: 1.7;
+    padding-top: 28px;
+    font-family: var(--reading-font);
+    font-size: 1.22rem;
+    line-height: 1.65;
 }
 
 .entry-content :is(h1, h2, h3, h4) {
-    margin: 1.7em 0 0.6em;
+    margin: 1.8em 0 0.6em;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.01em;
     line-height: 1.3;
+    color: var(--ink);
 }
 
 .entry-content p {
-    margin-block: 0 1.1em;
+    margin-block: 0 1.2em;
+}
+
+.entry-content :is(h1, h2) {
+    font-size: 1.5rem;
+}
+
+.entry-content h3 {
+    font-size: 1.25rem;
+}
+
+.entry-content h4 {
+    font-size: 1.1rem;
 }
 
 .entry-content li {
-    margin-bottom: 0.35em;
+    margin-bottom: 0.45em;
 }
 
 .entry-content ul {
